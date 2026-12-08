@@ -2,9 +2,9 @@
 
 Reusable agent skills in the `SKILL.md` format.
 
-| Skill | Description |
+| Skill name | Description |
 | --- | --- |
-| [Product Naming](skills/product-naming/SKILL.md) | Develop and screen short, distinctive names for products, apps, repositories, and internal tools. |
+| [Product&nbsp;Naming](skills/product-naming/SKILL.md)&nbsp;&nbsp;&nbsp; | Develop and screen short, distinctive names for products, apps, repositories, and internal tools. |
 
 ## Product Naming
 
