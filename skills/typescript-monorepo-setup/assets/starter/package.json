@@ -7,7 +7,8 @@
   },
   "scripts": {
     "prepare": "husky",
-    "dev": "turbo run dev --filter=@monorepo-starter/docs",
+    "docs:dev": "turbo run dev --filter=@monorepo-starter/docs",
+    "trivy:scan": "sh scripts/trivy-scan.sh",
     "build": "turbo run build",
     "typecheck": "turbo run typecheck",
     "lint": "biome lint --error-on-warnings .",

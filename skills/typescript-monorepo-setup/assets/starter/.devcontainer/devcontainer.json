@@ -4,7 +4,7 @@
     "dockerfile": "Dockerfile"
   },
   "remoteUser": "node",
-  "postCreateCommand": "node --version && tsc --version && pnpm --version && gh --version",
+  "postCreateCommand": "node --version && tsc --version && pnpm --version && gh --version && trivy --version",
   "workspaceMount": "source=${localWorkspaceFolder},target=/workspace,type=bind",
   "workspaceFolder": "/workspace",
   "containerEnv": {

@@ -53,9 +53,9 @@ def profile_for(args):
     if unknown:
         raise ValueError("unknown profile fields: " + ", ".join(sorted(unknown)))
     if not args.baseline:
-        required = {"node", "pnpm", "typescript", "github_cli", "devcontainer_image", "runtime_image", "packages"}
+        required = {"node", "pnpm", "typescript", "github_cli", "devcontainer_image", "runtime_image", "trivy", "trivy_image", "packages"}
         if args.with_trivy:
-            required |= {"trivy", "devcontainers_cli", "checkout_sha", "trivy_action_sha"}
+            required |= {"devcontainers_cli", "checkout_sha", "trivy_action_sha"}
         missing = required - set(custom)
         missing -= {k for k in ("node", "pnpm", "typescript") if getattr(args, k) is not None}
         if missing:
@@ -76,6 +76,10 @@ def profile_for(args):
             raise ValueError(f"{image} must include an OCI SHA-256 digest")
         if profile["node"] != DEFAULTS["node"] and profile[image] == DEFAULTS[image]:
             raise ValueError(f"provide a verified {image} when changing the Node.js version")
+    if not isinstance(profile["trivy_image"], str) or not PINNED_IMAGE.fullmatch(profile["trivy_image"]):
+        raise ValueError("trivy_image must include an OCI SHA-256 digest")
+    if profile["trivy"] != DEFAULTS["trivy"] and profile["trivy_image"] == DEFAULTS["trivy_image"]:
+        raise ValueError("provide a verified trivy_image when changing the Trivy version")
     packages = profile.get("packages", {})
     if not isinstance(packages, dict):
         raise ValueError("packages must map dependency names to exact versions")
@@ -98,7 +102,7 @@ def render(profile, project, include_trivy):
     docs = load_json(TEMPLATE / "apps/docs/package.json")
     root.update(name=project, packageManager=f"pnpm@{profile['pnpm']}")
     root["engines"]["node"] = profile["node"]
-    root["scripts"]["dev"] = root["scripts"]["dev"].replace("@monorepo-starter/docs", f"@{project}/docs")
+    root["scripts"]["docs:dev"] = root["scripts"]["docs:dev"].replace("@monorepo-starter/docs", f"@{project}/docs")
     docs["name"] = f"@{project}/docs"
     manifests = [root["devDependencies"], docs["dependencies"], docs["devDependencies"]]
     versions = profile.get("packages", {})
@@ -135,6 +139,9 @@ def render(profile, project, include_trivy):
             data = data.replace(DEFAULTS[image], profile[image], 1)
             data = data.replace("EXPECTED_NODE_VERSION=" + DEFAULTS["node"], "EXPECTED_NODE_VERSION=" + profile["node"], 1)
             data = data.replace("pnpm@" + DEFAULTS["pnpm"], "pnpm@" + profile["pnpm"], 1)
+            if relative == ".devcontainer/Dockerfile":
+                data = data.replace(DEFAULTS["trivy_image"], profile["trivy_image"], 1)
+                data = data.replace("EXPECTED_TRIVY_VERSION=" + DEFAULTS["trivy"], "EXPECTED_TRIVY_VERSION=" + profile["trivy"], 1)
             data = data.replace("@monorepo-starter/docs", f"@{project}/docs")
         elif relative == "turbo.json":
             data = data.replace("@monorepo-starter/docs", f"@{project}/docs")
