@@ -1,6 +1,6 @@
 ---
 name: typescript-monorepo-setup
-description: Bootstrap or standardize a TypeScript application repository with a pinned Dev Container, pnpm workspaces, Turborepo, and local Fumadocs. Use for development foundations and shared coding-agent workflows, not for implementing product features or publishing an app.
+description: Fumadocs-enabled TypeScript monorepo setup with a pinned Dev Container, pnpm workspaces, and Turborepo. Use to scaffold a documentation-ready development environment and shared coding-agent workflows, not to implement product features or deploy an app.
 ---
 
 # TypeScript Monorepo Setup
