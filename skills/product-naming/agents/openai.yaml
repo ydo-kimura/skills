@@ -1,0 +1,5 @@
+interface:
+  display_name: Product Naming
+  short_description: Shortlist distinctive, easy-to-say product names
+  default_prompt: Use $product-naming to propose memorable names and flag possible
+    conflicts.
