@@ -1,5 +1,5 @@
 ---
-name: typescript-monorepo-setup
+name: typescript-fumadocs-monorepo-setup
 description: Fumadocs-enabled TypeScript monorepo setup with a pinned Dev Container, pnpm workspaces, and Turborepo. Use to scaffold a documentation-ready development environment and shared coding-agent workflows, not to implement product features or deploy an app.
 ---
 

@@ -5,8 +5,7 @@ Reusable agent skills in the `SKILL.md` format.
 | Skill name | Description |
 | --- | --- |
 | [Product&nbsp;Naming](skills/product-naming/SKILL.md)&nbsp;&nbsp;&nbsp; | Develop and screen short, distinctive names for products, apps, repositories, and internal tools. |
-
-| [TypeScript&nbsp;Monorepo&nbsp;Setup](skills/typescript-monorepo-setup/SKILL.md)&nbsp;&nbsp;&nbsp; | Fumadocs-enabled TypeScript monorepo starter with version pinning, a Dev Container, worktree tooling, and optional Trivy scans. |
+| [TypeScript&nbsp;Monorepo&nbsp;+&nbsp;Fumadocs](skills/typescript-fumadocs-monorepo-setup/SKILL.md)&nbsp;&nbsp;&nbsp; | Fumadocs-enabled TypeScript monorepo starter with version pinning, a Dev Container, worktree tooling, and optional Trivy scans. |
 
 ## Product Naming
 
