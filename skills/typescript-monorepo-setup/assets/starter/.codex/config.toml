@@ -1,0 +1,6 @@
+[mcp_servers.openwiki]
+command = "pnpm"
+args = ["exec", "openwiki", "mcp", "--host", "codex"]
+
+[mcp_servers.openwiki.env]
+OPENWIKI_TELEMETRY_DISABLED = "1"

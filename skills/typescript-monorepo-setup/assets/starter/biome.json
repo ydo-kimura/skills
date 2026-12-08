@@ -1,0 +1,62 @@
+{
+  "$schema": "https://biomejs.dev/schemas/2.6.10/schema.json",
+  "vcs": {
+    "enabled": true,
+    "clientKind": "git",
+    "useIgnoreFile": true
+  },
+  "files": {
+    "ignoreUnknown": true,
+    "includes": [
+      "**/*.js",
+      "**/*.jsx",
+      "**/*.cjs",
+      "**/*.mjs",
+      "**/*.ts",
+      "**/*.tsx",
+      "**/*.mts",
+      "**/*.cts",
+      "**/*.json",
+      "**/*.jsonc",
+      "**/*.css",
+      "**/*.md",
+      "**/*.yaml",
+      "**/*.yml",
+      "!**/.github/workflows/**/*.yaml",
+      "!**/.github/workflows/**/*.yml",
+      "!**/.github/actions/**/*.yaml",
+      "!**/.github/actions/**/*.yml",
+      "!!**/node_modules",
+      "!!**/.next",
+      "!!**/.source",
+      "!!**/.worktrees",
+      "!!**/.turbo",
+      "!!**/next-env.d.ts",
+      "!!**/openwiki",
+      "!!**/.agents/skills/openwiki"
+    ]
+  },
+  "formatter": {
+    "indentStyle": "space",
+    "indentWidth": 2
+  },
+  "linter": {
+    "rules": {
+      "nursery": {
+        "noDuplicateMapKeys": "error",
+        "useConsistentHeadingLevel": "error",
+        "useFencedCodeLanguage": "error"
+      }
+    }
+  },
+  "markdown": {
+    "parser": {
+      "frontmatter": true
+    },
+    "formatter": {
+      "enabled": true,
+      "proseWrap": "preserve",
+      "formatEmbeds": false
+    }
+  }
+}

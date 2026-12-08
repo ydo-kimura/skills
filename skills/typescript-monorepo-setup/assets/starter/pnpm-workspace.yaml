@@ -1,0 +1,13 @@
+packages:
+  - "apps/*"
+  - "packages/*"
+
+catalog:
+  "@types/node": 26.6.11
+  typescript: 7.0.2
+
+minimumReleaseAgeStrict: true
+
+# OpenWiki's SQLite native driver; re-review this script on version changes.
+allowBuilds:
+  "better-sqlite3@12.11.1": true

@@ -1,0 +1,67 @@
+name: Trivy image scan
+
+on:
+  schedule:
+    - cron: '17 22 * * *' # 07:17 JST daily
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: trivy-images-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  image:
+    name: Scan ${{ matrix.target }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [docs, devcontainer, app]
+    env:
+      TARGET: ${{ matrix.target }}
+      IMAGE: monorepo-starter-${{ matrix.target }}:trivy
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Build image on runner
+        id: build
+        shell: bash
+        run: |
+          case "$TARGET" in
+            docs)
+              docker build -f Dockerfile -t "$IMAGE" .
+              ;;
+            devcontainer)
+              npx --yes @devcontainers/cli@0.86.0 build --workspace-folder . --image-name "$IMAGE"
+              ;;
+            app)
+              if [[ ! -f apps/web/Dockerfile ]]; then
+                echo 'App image not scanned: apps/web/Dockerfile does not exist yet.' >> "$GITHUB_STEP_SUMMARY"
+                exit 0
+              fi
+              docker build -f apps/web/Dockerfile -t "$IMAGE" .
+              ;;
+          esac
+          docker image inspect "$IMAGE" >/dev/null
+          echo 'scan=true' >> "$GITHUB_OUTPUT"
+
+      - name: Check for vulnerabilities with a fix
+        if: steps.build.outputs.scan == 'true'
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        env:
+          TRIVY_IMAGE_SRC: docker
+        with:
+          version: 'v0.77.0'
+          scan-type: image
+          image-ref: ${{ env.IMAGE }}
+          scanners: vuln
+          ignore-unfixed: true
+          exit-code: '1'
+          format: table
+          cache: false

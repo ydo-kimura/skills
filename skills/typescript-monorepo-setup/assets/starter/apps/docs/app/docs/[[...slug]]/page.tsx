@@ -1,0 +1,43 @@
+import {
+  DocsBody,
+  DocsDescription,
+  DocsPage,
+  DocsTitle,
+} from "fumadocs-ui/layouts/docs/page";
+import defaultMdxComponents, { createRelativeLink } from "fumadocs-ui/mdx";
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { source } from "@/lib/source";
+
+type Props = { params: Promise<{ slug?: string[] }> };
+
+export default async function Page({ params }: Props) {
+  const page = source.getPage((await params).slug);
+  if (!page) notFound();
+
+  const { body: Content, toc } = await page.data.load();
+  return (
+    <DocsPage toc={toc} full={page.data.full}>
+      <DocsTitle>{page.data.title}</DocsTitle>
+      <DocsDescription>{page.data.description}</DocsDescription>
+      <DocsBody>
+        <Content
+          components={{
+            ...defaultMdxComponents,
+            a: createRelativeLink(source, page),
+          }}
+        />
+      </DocsBody>
+    </DocsPage>
+  );
+}
+
+export function generateStaticParams() {
+  return source.generateParams();
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const page = source.getPage((await params).slug);
+  if (!page) notFound();
+  return { title: page.data.title, description: page.data.description };
+}

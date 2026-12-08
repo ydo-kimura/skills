@@ -1,0 +1,25 @@
+# Local and generated files
+/.git
+/.worktrees/
+/.pnpm-store/
+/.turbo/
+**/node_modules/
+**/.next/
+**/.source/
+**/.turbo/
+**/out/
+**/dist/
+**/*.tsbuildinfo
+**/next-env.d.ts
+
+# Do not copy editor settings, credentials, or recordings into the build context
+/.codex/
+/.agents/
+/.claude/
+/.gemini/
+/.mcp.json
+/openwiki/
+**/.env
+**/.env.*
+**/captures/
+**/recordings/
