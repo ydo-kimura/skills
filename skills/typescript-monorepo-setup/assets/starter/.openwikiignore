@@ -1,0 +1,11 @@
+/.worktrees/
+/.pnpm-store/
+/.turbo/
+**/node_modules/
+**/.next/
+**/.source/
+**/out/
+**/dist/
+**/.env*
+**/captures/
+**/recordings/

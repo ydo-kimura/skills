@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "openwiki": {
+      "command": "pnpm",
+      "args": ["exec", "openwiki", "mcp", "--host", "gemini-cli"],
+      "env": {
+        "OPENWIKI_TELEMETRY_DISABLED": "1"
+      }
+    }
+  }
+}

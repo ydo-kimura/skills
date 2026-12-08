@@ -1,0 +1,6 @@
+git_dir="$(git rev-parse --path-format=absolute --git-common-dir)" || exit 1
+command -v flock >/dev/null 2>&1 || {
+  printf '%s\n' 'Run the pre-commit hook inside the Project DevContainer (flock is required).' >&2
+  exit 1
+}
+exec flock -w 60 -E 75 "$git_dir/monorepo-starter-lint-staged.lock" pnpm exec lint-staged

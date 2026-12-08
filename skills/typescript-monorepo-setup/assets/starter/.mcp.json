@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "openwiki": {
+      "type": "stdio",
+      "command": "pnpm",
+      "args": ["exec", "openwiki", "mcp", "--host", "claude"],
+      "env": {
+        "OPENWIKI_TELEMETRY_DISABLED": "1"
+      }
+    }
+  }
+}

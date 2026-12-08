@@ -1,0 +1,29 @@
+{
+  "name": "monorepo-starter",
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
+  "remoteUser": "node",
+  "postCreateCommand": "node --version && tsc --version && pnpm --version && gh --version",
+  "workspaceMount": "source=${localWorkspaceFolder},target=/workspace,type=bind",
+  "workspaceFolder": "/workspace",
+  "containerEnv": {
+    "MONOREPO_DEVCONTAINER": "1",
+    "NEXT_TELEMETRY_DISABLED": "1",
+    "TURBO_TELEMETRY_DISABLED": "1",
+    "OPENWIKI_TELEMETRY_DISABLED": "1"
+  },
+  "features": {
+    "ghcr.io/devcontainers/features/github-cli:1.1.3": {
+      "version": "2.106.1"
+    }
+  },
+  "forwardPorts": [3000],
+  "portsAttributes": {
+    "3000": {
+      "label": "Project docs",
+      "onAutoForward": "notify"
+    }
+  },
+  "containerUser": "node"
+}

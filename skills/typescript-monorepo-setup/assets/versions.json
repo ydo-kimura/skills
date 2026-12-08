@@ -1,0 +1,32 @@
+{
+  "node": "26.13.1",
+  "pnpm": "11.25.0",
+  "typescript": "7.0.2",
+  "github_cli": "2.106.1",
+  "trivy": "0.77.0",
+  "devcontainers_cli": "0.86.0",
+  "devcontainer_image": "mcr.microsoft.com/devcontainers/typescript-node:26-bookworm@sha256:37a0de6c51d0154ff7035b7471780b379286637207359e1b852704891452bdbd",
+  "runtime_image": "docker.io/library/node:26.13.1-bookworm-slim@sha256:0042e17d232a87a2cd485be1da7900fca4d10a4ad11b29e9285da1d2e54798c9",
+  "checkout_sha": "3d3c42e5aac5ba805825da76410c181273ba90b1",
+  "trivy_action_sha": "ed142fd0673e97e23eac54620cfb913e5ce36c25",
+  "packages": {
+    "@biomejs/biome": "2.6.10",
+    "@tailwindcss/postcss": "4.3.5",
+    "@types/mdx": "2.0.14",
+    "@types/node": "26.6.11",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "fumadocs-core": "16.20.0",
+    "fumadocs-mdx": "16.0.0",
+    "fumadocs-ui": "16.20.0",
+    "husky": "9.1.7",
+    "lint-staged": "17.7.0",
+    "next": "16.5.0",
+    "openwiki": "0.9.0",
+    "postcss": "8.5.34",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "tailwindcss": "4.3.5",
+    "turbo": "2.11.14"
+  }
+}
