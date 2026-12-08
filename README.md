@@ -1,6 +1,6 @@
 # Skills
 
-Personal agent skills for Codex and other tools that support the `SKILL.md` format.
+Reusable agent skills in the `SKILL.md` format.
 
 | Skill | Description |
 | --- | --- |
@@ -8,9 +8,9 @@ Personal agent skills for Codex and other tools that support the `SKILL.md` form
 
 ## Product Naming
 
-Copy the `skills/product-naming` directory into your agent's skills directory. In Codex, invoke it as `$product-naming`.
+Copy the `skills/product-naming` directory into the skills directory of a compatible agent.
 
-Example: “Use $product-naming to propose memorable names for a tool that helps teams review browser interactions together.”
+Example: “Use the Product Naming skill to propose memorable names for a tool that helps teams review browser interactions together.”
 
 The skill is instruction-only. It bundles no executables and does not require network access. It checks public names externally only when asked; it does not send private briefs or customer details.
 
